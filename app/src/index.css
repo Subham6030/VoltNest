@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin-ext-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0100-02FF, U+20A0-20CF;
+}
+
+:root {
+  --bg: #0b0f12;
+  --surface: #141b20;
+  --raise: #1b242a;
+  --text: #f3f6f4;
+  --muted: #9aa8a0;
+  --line: #26323a;
+  --accent: #84e12d;
+  --accent-ink: #84e12d;
+  --on-accent: #0b0f12;
+  --warn: #f2b53c;
+  --bad: #ff6b5e;
+  --info: #6cb8ff;
+  --good: #84e12d;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --raise: #eef2f0;
+  --text: #111827;
+  --muted: #586560;
+  --line: #dce3df;
+  --accent: #84e12d;
+  --accent-ink: #356b0a;
+  --on-accent: #111827;
+  --warn: #8a5a00;
+  --bad: #b42318;
+  --info: #175cd3;
+  --good: #356b0a;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raise: var(--raise);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+  --color-good: var(--good);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 118%;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full min-w-0 rounded-md border border-line bg-bg px-2.5 py-2 text-[15px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent-ink disabled:opacity-50;
+  }
+  select.input {
+    @apply cursor-pointer;
+  }
+  .field-label {
+    @apply grid gap-1 text-[13px] text-muted;
+  }
+  .field-label > :not(span) {
+    @apply text-ink;
+  }
+}
+
+.hero-banner {
+  isolation: isolate;
+  background:
+    radial-gradient(80% 110% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 60%),
+    radial-gradient(70% 100% at 0% 100%, color-mix(in srgb, var(--info) 12%, transparent) 0%, transparent 60%),
+    linear-gradient(135deg, var(--surface) 0%, var(--bg) 70%);
+}
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--line) 65%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 65%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 88%);
+  pointer-events: none;
+}
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent 65%);
+  pointer-events: none;
+}
+
+.invoice-print {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    background: #fff !important;
+    color: #000 !important;
+    padding: 24px;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
