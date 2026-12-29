@@ -204,10 +204,10 @@ export function OrderPage() {
                 Fulfilment happens in the ERP: confirm → pack → ship → deliver. Stock falls when the order ships.
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
-                <Link to="/erp/orders" className={buttonClass("default", "sm")}>
-                  <Package size={14} /> Open in ERP
+                <Link to="/admin/orders" className={buttonClass("default", "sm")}>
+                  <Package size={14} /> Open in Admin Orders
                 </Link>
-                <Link to="/crm/leads" className={buttonClass("default", "sm")}>Open in CRM</Link>
+                <Link to="/admin/leads" className={buttonClass("default", "sm")}>Open in Admin CRM</Link>
               </div>
             </div>
           </Card>

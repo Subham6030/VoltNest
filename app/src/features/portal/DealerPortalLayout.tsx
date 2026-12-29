@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, type Dispatch, type SetStateAction } from "react";
+import { createContext, useContext, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { PortalShell, type NavItem } from "../../components/layout/PortalShell";
+import { useAuth } from "../../hooks/useAuth";
 
 interface DealerCtx {
   me: string;
@@ -24,7 +25,8 @@ const nav: NavItem[] = [
   { to: "/portal/prices", label: "Price list" },
 ];
 
-function initialDealer() {
+function initialDealer(authDealerId?: string) {
+  if (authDealerId) return authDealerId;
   try {
     const saved = sessionStorage.getItem("vn-dealer");
     if (saved) return saved;
@@ -35,8 +37,17 @@ function initialDealer() {
 }
 
 export function DealerPortalLayout() {
-  const [me, setMeState] = useState(initialDealer);
+  const session = useAuth();
+  const authDealerId = session?.role === "dealer" ? session.id : undefined;
+  const [me, setMeState] = useState(() => initialDealer(authDealerId));
   const [cart, setCart] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    if (authDealerId && authDealerId !== me) {
+      setMeState(authDealerId);
+      setCart({});
+    }
+  }, [authDealerId, me]);
 
   const setMe = (id: string) => {
     setMeState(id);

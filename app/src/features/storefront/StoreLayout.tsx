@@ -123,9 +123,9 @@ export function StoreLayout() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <span className="font-semibold text-ink">Portals</span>
-                  <Link to="/crm" className="no-underline hover:text-accent-ink">CRM and sales</Link>
+                  <Link to="/admin" className="no-underline hover:text-accent-ink">Admin panel</Link>
                   <Link to="/portal" className="no-underline hover:text-accent-ink">Dealer portal</Link>
-                  <Link to="/erp" className="no-underline hover:text-accent-ink">Inventory and orders</Link>
+                  <Link to="/login" className="no-underline hover:text-accent-ink">Sign in</Link>
                 </div>
               </div>
             </div>

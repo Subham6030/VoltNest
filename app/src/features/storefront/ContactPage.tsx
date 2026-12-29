@@ -137,7 +137,7 @@ export function ContactPage() {
               ))}
             </ol>
             <div className="mt-4 border-t border-line pt-3 text-sm">
-              <Link to="/crm/leads" className="font-semibold text-accent-ink">See the CRM leads</Link>
+              <Link to="/admin/leads" className="font-semibold text-accent-ink">See the CRM leads</Link>
             </div>
           </Card>
 
