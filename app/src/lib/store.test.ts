@@ -1,11 +1,15 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
+  addJobPosting,
   advanceOrder,
   available,
   getDb,
   onHand,
   placeOnlineOrder,
   resetDb,
+  setApplicationStage,
+  setJobStatus,
+  submitJobApplication,
   totals,
 } from "./store";
 import type { Address } from "./types";
@@ -126,6 +130,33 @@ describe("store", () => {
     });
     expect(advanceOrder(order.id)).toMatch(/Not enough/i);
     expect(getDb().orders.find((o) => o.id === order.id)?.status).toBe("Pending");
+  });
+
+  it("publishes job postings and tracks career applications", () => {
+    const job = addJobPosting({
+      title: "Test Engineer",
+      department: "Engineering",
+      location: "Pune",
+      type: "Full-time",
+      experience: "2 years",
+      summary: "Test BMS hardware.",
+      requirements: ["Oscilloscope"],
+    });
+    expect(job.status).toBe("Open");
+    const app = submitJobApplication({
+      jobId: job.id,
+      name: "Kiran Rao",
+      email: "kiran@example.com",
+      phone: "+91 90000 11111",
+      city: "Pune",
+      experience: "2 years",
+    });
+    expect(app.stage).toBe("Applied");
+    setApplicationStage(app.id, "Interview");
+    setJobStatus(job.id, "Closed");
+    const db = getDb();
+    expect(db.applications.find((a) => a.id === app.id)?.stage).toBe("Interview");
+    expect(db.jobs.find((j) => j.id === job.id)?.status).toBe("Closed");
   });
 });
 

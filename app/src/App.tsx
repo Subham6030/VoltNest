@@ -15,6 +15,7 @@ import { TrackPage } from "./features/storefront/TrackPage";
 import { DealersPage } from "./features/storefront/DealersPage";
 import { ContactPage } from "./features/storefront/ContactPage";
 import { BackupCalculatorPage } from "./features/storefront/BackupCalculatorPage";
+import { CareersPage } from "./features/storefront/CareersPage";
 import { NotFound } from "./features/storefront/NotFound";
 
 const CrmDashboard = lazy(() => import("./features/crm/CrmDashboard").then((m) => ({ default: m.CrmDashboard })));
@@ -40,6 +41,7 @@ const ErpInventory = lazy(() => import("./features/erp/ErpInventory").then((m) =
 const ErpPurchasing = lazy(() => import("./features/erp/ErpPurchasing").then((m) => ({ default: m.ErpPurchasing })));
 const ErpMovements = lazy(() => import("./features/erp/ErpMovements").then((m) => ({ default: m.ErpMovements })));
 const ErpReports = lazy(() => import("./features/erp/ErpReports").then((m) => ({ default: m.ErpReports })));
+const AdminCareers = lazy(() => import("./features/admin/AdminCareers").then((m) => ({ default: m.AdminCareers })));
 
 const adminNavGroups: NavGroup[] = [
   {
@@ -52,6 +54,7 @@ const adminNavGroups: NavGroup[] = [
       { to: "/admin/dealers", label: "Dealers" },
       { to: "/admin/warranty", label: "Warranty" },
       { to: "/admin/team", label: "Team" },
+      { to: "/admin/careers", label: "Careers" },
     ],
   },
   {
@@ -81,6 +84,7 @@ function DocumentTitle() {
     else if (pathname.startsWith("/order/") || pathname === "/track") title = "Order tracking";
     else if (pathname === "/dealers") title = "Find a dealer";
     else if (pathname === "/contact") title = "Get a quote";
+    else if (pathname === "/careers") title = "Careers";
     else if (pathname === "/backup-calculator") title = "Backup sizer";
     document.title = title === config.brand + " " + config.tagline ? title : `${title} | ${config.brand}`;
   }, [pathname]);
@@ -104,6 +108,7 @@ export default function App() {
             <Route path="track" element={<TrackPage />} />
             <Route path="dealers" element={<DealersPage />} />
             <Route path="contact" element={<ContactPage />} />
+            <Route path="careers" element={<CareersPage />} />
             <Route path="backup-calculator" element={<BackupCalculatorPage />} />
           </Route>
 
@@ -126,6 +131,7 @@ export default function App() {
             <Route path="dealers" element={<CrmDealers />} />
             <Route path="warranty" element={<Warranty />} />
             <Route path="team" element={<Team />} />
+            <Route path="careers" element={<AdminCareers />} />
             <Route path="overview" element={<ErpOverview />} />
             <Route path="orders" element={<ErpOrders />} />
             <Route path="inventory" element={<ErpInventory />} />

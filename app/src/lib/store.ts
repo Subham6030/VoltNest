@@ -3,10 +3,15 @@ import { daysAgo, today } from "./format";
 import { seed } from "./seed";
 import type {
   Address,
+  ApplicationStage,
   Claim,
   ClaimStatus,
   DB,
   Dealer,
+  JobApplication,
+  JobPosting,
+  JobStatus,
+  JobType,
   Lead,
   LeadStage,
   Note,
@@ -28,7 +33,14 @@ function readStored(): DB | null {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
     const s = JSON.parse(raw) as DB;
-    if (s && s.v === 2 && Array.isArray(s.products) && Array.isArray(s.orders)) return s;
+    if (s && s.v === 2 && Array.isArray(s.products) && Array.isArray(s.orders)) {
+      if (!Array.isArray(s.jobs) || !Array.isArray(s.applications)) {
+        const defaults = seed();
+        s.jobs = Array.isArray(s.jobs) ? s.jobs : defaults.jobs;
+        s.applications = Array.isArray(s.applications) ? s.applications : defaults.applications;
+      }
+      return s;
+    }
   } catch {
     /* ignore corrupt or unavailable storage */
   }
@@ -388,6 +400,70 @@ export function addPurchaseOrder(input: { sku: string; qty: number; supplier: st
   db.purchaseOrders.push(p);
   saveDb();
   return p;
+}
+
+export function addJobPosting(input: {
+  title: string;
+  department: string;
+  location: string;
+  type: JobType;
+  experience: string;
+  summary: string;
+  requirements: string[];
+}): JobPosting {
+  const job: JobPosting = {
+    id: nextId(db.jobs, "JOB-", 100),
+    status: "Open",
+    posted: today(),
+    ...input,
+  };
+  db.jobs.unshift(job);
+  saveDb();
+  return job;
+}
+
+export function setJobStatus(id: string, status: JobStatus) {
+  const job = db.jobs.find((j) => j.id === id);
+  if (!job || job.status === status) return;
+  job.status = status;
+  saveDb();
+}
+
+export function submitJobApplication(input: {
+  jobId: string;
+  name: string;
+  email: string;
+  phone: string;
+  city: string;
+  experience: string;
+  portfolio?: string;
+  note?: string;
+}): JobApplication {
+  const job = db.jobs.find((j) => j.id === input.jobId);
+  const app: JobApplication = {
+    id: nextId(db.applications, "APP-", 200),
+    jobId: input.jobId,
+    jobTitle: job?.title ?? "General application",
+    name: input.name,
+    email: input.email,
+    phone: input.phone,
+    city: input.city,
+    experience: input.experience,
+    portfolio: input.portfolio,
+    note: input.note,
+    stage: "Applied",
+    date: today(),
+  };
+  db.applications.unshift(app);
+  saveDb();
+  return app;
+}
+
+export function setApplicationStage(id: string, stage: ApplicationStage) {
+  const app = db.applications.find((a) => a.id === id);
+  if (!app || app.stage === stage) return;
+  app.stage = stage;
+  saveDb();
 }
 
 export function monthly(orders: Order[], months = 6) {

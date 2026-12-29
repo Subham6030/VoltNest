@@ -152,6 +152,39 @@ export interface Movement {
   reason: string;
 }
 
+export type JobStatus = "Open" | "Paused" | "Closed";
+export type JobType = "Full-time" | "Contract" | "Internship";
+
+export interface JobPosting {
+  id: string;
+  title: string;
+  department: string;
+  location: string;
+  type: JobType;
+  experience: string;
+  summary: string;
+  requirements: string[];
+  status: JobStatus;
+  posted: string;
+}
+
+export type ApplicationStage = "Applied" | "Reviewing" | "Interview" | "Offer" | "Hired" | "Rejected";
+
+export interface JobApplication {
+  id: string;
+  jobId: string;
+  jobTitle: string;
+  name: string;
+  email: string;
+  phone: string;
+  city: string;
+  experience: string;
+  portfolio?: string;
+  note?: string;
+  stage: ApplicationStage;
+  date: string;
+}
+
 export interface DB {
   v: 2;
   products: Product[];
@@ -165,6 +198,8 @@ export interface DB {
   purchaseOrders: PurchaseOrder[];
   claims: Claim[];
   movements: Movement[];
+  jobs: JobPosting[];
+  applications: JobApplication[];
 }
 
 export interface Totals {

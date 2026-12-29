@@ -16,6 +16,7 @@ const links = [
   { to: "/dealers", label: "Find a dealer" },
   { to: "/track", label: "Track order" },
   { to: "/contact", label: "Get a quote" },
+  { to: "/careers", label: "Careers" },
 ];
 
 function navClass({ isActive }: { isActive: boolean }) {
@@ -120,6 +121,7 @@ export function StoreLayout() {
                   <Link to="/backup-calculator" className="no-underline hover:text-accent-ink">Backup sizer</Link>
                   <Link to="/dealers" className="no-underline hover:text-accent-ink">Find a dealer</Link>
                   <Link to="/track" className="no-underline hover:text-accent-ink">Track order</Link>
+                  <Link to="/careers" className="no-underline hover:text-accent-ink">Careers</Link>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <span className="font-semibold text-ink">Portals</span>
